@@ -5,7 +5,7 @@ import { subscribeToRequests } from "../api/requests";
 import { subscribeToMembers } from "../api/members";
 import { todayString } from "../dateUtils";
 import { displayTeamName } from "../teamDisplay";
-import { ANNUAL_LEAVE_DAYS } from "../constants";
+import { ANNUAL_LEAVE_DAYS, OVERTIME_SUBTYPES } from "../constants";
 import { deductedLeaveDaysOf, formatDays, vacationDetail } from "../leave";
 import type { RequestEntry, TeamMember } from "../types";
 import { BottomNav } from "../components/JbLayout";
@@ -50,10 +50,9 @@ export default function MainScreen() {
     [overtimes, today]
   );
   // 승인 대기: 우리 직장에서 아직 관리자가 확인하지 않은 신청 (휴가 + 야근)
-  const pending = useMemo(
-    () => vacations.filter((e) => !e.confirmedAt).length + overtimes.filter((e) => !e.confirmedAt).length,
-    [vacations, overtimes]
-  );
+  const pendingVacation = useMemo(() => vacations.filter((e) => !e.confirmedAt).length, [vacations]);
+  const pendingOvertime = useMemo(() => overtimes.filter((e) => !e.confirmedAt).length, [overtimes]);
+  const pending = pendingVacation + pendingOvertime;
   // 나의 휴가 사용 일수: 올해 내 연가·외출 중 관리자가 승인한 것만 (승인 대기, 주말·공휴일은 빼고 센다)
   const myDays = useMemo(
     () =>
@@ -83,6 +82,16 @@ export default function MainScreen() {
         detail: details.join(" + "),
       }));
   }, [popup, vacations, overtimes, today, orderByName]);
+  // 오늘 야근 팝업은 조출 / 야근 두 묶음으로 나눠 보여준다 (둘 다 신청한 사람은 양쪽에 모두 나온다)
+  const todayOvertimeGroups = useMemo(() => {
+    const groups = OVERTIME_SUBTYPES.map((sub) => ({
+      sub,
+      names: [
+        ...new Set(overtimes.filter((e) => e.date === today && e.confirmedAt && e.subType === sub).map((e) => e.name)),
+      ].sort((a, b) => (orderByName.get(a) ?? Infinity) - (orderByName.get(b) ?? Infinity)),
+    }));
+    return groups;
+  }, [overtimes, today, orderByName]);
   const [showMyLeave, setShowMyLeave] = useState(false);
   const [, mm, dd] = today.split("-");
 
@@ -163,7 +172,13 @@ export default function MainScreen() {
             <strong>
               {pending} <small>건</small>
             </strong>
-            <em className={`jb-pill ${pending > 0 ? "amber" : "green"}`}>{pending > 0 ? "확인 필요" : "대기 없음"}</em>
+            {pending > 0 ? (
+              <em className="jb-pill amber jb-pill-split">
+                휴가 {pendingVacation} · 야근 {pendingOvertime}
+              </em>
+            ) : (
+              <em className="jb-pill green">대기 없음</em>
+            )}
           </button>
         </div>
 
@@ -218,15 +233,38 @@ export default function MainScreen() {
           >
             <div className="jb-modal-head">
               <h3>
-                {Number(mm)}월 {Number(dd)}일 {popup === "vacation" ? "휴가" : "야근"} {todayList.length}명
+                {Number(mm)}월 {Number(dd)}일 {popup === "vacation" ? "휴가" : "조출·야근"} {todayList.length}명
               </h3>
               <button type="button" aria-label="닫기" onClick={() => setPopup(null)}>
                 ✕
               </button>
             </div>
             <p className="jb-modal-sub">{teamLabel} · 관리자가 승인한 신청</p>
-            {todayList.length === 0 ? (
-              <p className="jb-empty">오늘 {popup === "vacation" ? "휴가" : "야근"} 인원이 없습니다.</p>
+            {popup === "overtime" ? (
+              // 조출(왼쪽) / 야근(오른쪽)을 나란히 보여줘서 스크롤 없이 한눈에 보이게 한다
+              <div className="jb-modal-list jb-ot-cols">
+                {todayOvertimeGroups.map((g) => (
+                  <div key={g.sub} className="jb-ot-group">
+                    <div className={`jb-ot-head ${g.sub === "조출" ? "early" : "night"}`}>
+                      <span>{g.sub === "조출" ? "🌅 조출" : "🌙 야근"}</span>
+                      <b>{g.names.length}명</b>
+                    </div>
+                    {g.names.length === 0 ? (
+                      <p className="jb-empty jb-ot-empty">없음</p>
+                    ) : (
+                      g.names.map((name) => (
+                        <div key={name} className="jb-row">
+                          <div>
+                            <b>{name}</b>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : todayList.length === 0 ? (
+              <p className="jb-empty">오늘 휴가 인원이 없습니다.</p>
             ) : (
               <div className="jb-modal-list">
                 {todayList.map((p) => (

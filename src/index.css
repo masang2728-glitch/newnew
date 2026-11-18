@@ -1509,3 +1509,33 @@ button, input {
 .jb-modal-sub { font-size: 12.5px; color: #5F6B64; margin: 2px 0 8px; }
 .jb-modal-list .jb-row:first-child { border-top: 0; }
 .jb-modal-more { width: 100%; min-height: 44px; margin-top: 8px; border: 0; border-radius: 12px; background: #F1F4F0; color: #1D4934; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* 오늘 조출·야근 팝업: 조출 / 야근 두 묶음 */
+.jb-ot-group + .jb-ot-group { margin-top: 12px; }
+.jb-ot-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 10px; font-size: 14px; font-weight: 800; }
+.jb-ot-head.early { background: #FFF3E0; color: #B35C00; }
+.jb-ot-head.night { background: #EDE7F6; color: #4A3A8C; }
+.jb-ot-empty { margin: 8px 12px; font-size: 13px; }
+
+/* 직장 승인 대기: 관리자용 승인 대기 / 승인 완료 전환 */
+.jb-seg { display: flex; gap: 4px; background: #E6ECE7; border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+.jb-seg button { flex: 1; border: none; background: none; border-radius: 9px; padding: 9px 0; font: inherit; font-size: 14px; font-weight: 700; color: #5F6B64; cursor: pointer; }
+.jb-seg button.on { background: #fff; color: #1D4934; box-shadow: 0 2px 6px rgba(27, 55, 38, 0.12); }
+
+.jb-pill.jb-pill-split { font-size: 10px; padding: 4px 6px; letter-spacing: -0.3px; overflow: visible; max-width: none; }
+
+/* 승인 대기: 날짜 아래 요일, 휴가 상세 내역 */
+.jb-date i { display: block; font-style: normal; font-size: 11px; font-weight: 700; opacity: 0.75; margin-top: 2px; }
+.jb-pending-row { align-items: flex-start; }
+.jb-detail { margin: 6px 0 2px; padding: 8px 10px; background: #F6F8F6; border: 1px solid #E5EAE6; border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
+.jb-detail > div { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; }
+.jb-detail dt { flex: none; width: 42px; color: #7A857E; font-weight: 700; }
+.jb-detail dd { margin: 0; color: #1F2A24; font-weight: 600; word-break: break-all; }
+
+/* 오늘 조출·야근 팝업: 조출 왼쪽 / 야근 오른쪽 나란히 */
+.jb-ot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.jb-ot-cols .jb-ot-group + .jb-ot-group { margin-top: 0; }
+.jb-ot-cols .jb-ot-head { padding: 8px 10px; font-size: 13.5px; }
+.jb-ot-cols .jb-row { padding: 9px 6px; }
+.jb-ot-cols .jb-row b { font-size: 14px; }
+.jb-ot-cols .jb-ot-empty { margin: 10px 6px; }
