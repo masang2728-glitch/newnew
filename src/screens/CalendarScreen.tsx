@@ -118,6 +118,31 @@ export default function CalendarScreen() {
           </h3>
           {dayList.length === 0 ? (
             <p className="jb-empty">관리자가 확인한 {label} 신청이 없습니다.</p>
+          ) : type === "overtime" ? (
+            // 야근 탭: 조출 / 야근을 반반 두 칸으로 나눠 보여준다 (둘 다 한 사람은 양쪽에 나온다)
+            <div className="ot-split">
+              {(["조출", "야근"] as const).map((sub) => {
+                const names = [...new Set(dayList.filter((e) => e.subType === sub).map((e) => e.name))];
+                return (
+                  <div key={sub} className={`ot-split-col ${sub === "조출" ? "early" : "late"}`}>
+                    <div className="ot-split-head">
+                      <i aria-hidden="true" />
+                      {sub}
+                      <span>{names.length}명</span>
+                    </div>
+                    {names.length === 0 ? (
+                      <p className="ot-split-empty">없음</p>
+                    ) : (
+                      names.map((n) => (
+                        <div key={n} className="ot-split-name">
+                          {n}
+                        </div>
+                      ))
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           ) : (
             dayList.map((e) => (
               <div key={e.id} className="jb-row">

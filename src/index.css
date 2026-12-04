@@ -1451,6 +1451,18 @@ button, input {
 .jb-body .calendar { background: #fff; border-radius: 16px; padding: 10px 6px; border: 1px solid #E5EAE6; }
 .jb-daylist { margin-top: 12px; }
 .jb-daylist h3 { font-size: 15px; margin: 10px 0 4px; }
+/* 캘린더 야근 탭: 조출 / 야근 두 칸 */
+.ot-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
+.ot-split-col { border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.ot-split-col.early { background: #FFF4EA; color: #9A3F0A; }
+.ot-split-col.late { background: #FBEAE2; color: #8E2F08; }
+.ot-split-head { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; padding-bottom: 6px; border-bottom: 1px solid rgba(154, 63, 10, 0.18); }
+.ot-split-head i { width: 9px; height: 9px; border-radius: 50%; }
+.ot-split-col.early .ot-split-head i { background: #fb923c; }
+.ot-split-col.late .ot-split-head i { background: #c2410c; }
+.ot-split-head span { margin-left: auto; }
+.ot-split-name { font-size: 14px; font-weight: 700; color: #202A25; padding-top: 8px; overflow-wrap: anywhere; }
+.ot-split-empty { font-size: 13px; color: #5F6B64; margin: 8px 0 0; }
 .jb-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #EFF2EF; }
 .jb-box > .jb-row:first-child, .jb-daylist h3 + .jb-row { border-top: 0; }
 .jb-row > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
