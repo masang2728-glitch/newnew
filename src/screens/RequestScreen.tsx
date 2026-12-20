@@ -276,10 +276,7 @@ export default function RequestScreen({ type, title, themeColor }: Props) {
   }, [entries, applicant, type]);
 
   const handleDayClick = (dateString: string) => {
-    if (isPastDate(dateString)) {
-      toast.error("지난 날짜는 신청할 수 없습니다.");
-      return;
-    }
+    // 휴가·야근 모두 지난 날짜도 신청할 수 있다 (사후 신청). 관리자 승인은 그대로 필요하다.
     if (type === "vacation") {
       setSelectedDates((prev) => {
         const next = new Set(prev);
@@ -552,7 +549,6 @@ export default function RequestScreen({ type, title, themeColor }: Props) {
             <MonthCalendar
               month={applyMonth}
               onMonthChange={setApplyMonth}
-              minDate={todayString()}
               selectedDates={applySelectedSet}
               onDayClick={handleDayClick}
               themeColor={themeColor}
@@ -580,6 +576,11 @@ export default function RequestScreen({ type, title, themeColor }: Props) {
                       </button>
                     ))}
                   </div>
+                )}
+                {[...selectedDates].some((d) => isPastDate(d)) && (
+                  <p className="late-apply-note">
+                    지난 날짜가 포함되어 있습니다 (사후 신청). 관리자 승인 후 반영됩니다.
+                  </p>
                 )}
 
                 <div className="field-label">휴가 유형</div>
@@ -699,6 +700,11 @@ export default function RequestScreen({ type, title, themeColor }: Props) {
                         {d} ({overtimeSelections[d]})
                       </button>
                     ))}
+                  {Object.keys(overtimeSelections).some((d) => isPastDate(d)) && (
+                    <p className="late-apply-note">
+                      지난 날짜가 포함되어 있습니다 (사후 신청). 관리자 승인 후 반영됩니다.
+                    </p>
+                  )}
                 </div>
               )
             )}

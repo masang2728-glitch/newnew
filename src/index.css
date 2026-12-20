@@ -746,6 +746,8 @@ button, input {
 
 /* ---------- Chips / fields ---------- */
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.late-apply-note { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #FFF4E0; color: #7A4A0B; font-size: 13px; font-weight: 600; }
+.chip-row .late-apply-note { flex-basis: 100%; margin-top: 2px; }
 .chip {
   padding: 8px 12px;
   border-radius: 16px;

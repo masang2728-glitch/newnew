@@ -36,6 +36,19 @@ export default function MainScreen() {
   }, [teamName]);
   const orderByName = useMemo(() => new Map(roster.map((m) => [m.name, m.orderNo])), [roster]);
 
+  // 앱을 켜 둔 채 날짜(또는 해)가 바뀌어도 오늘 기준 숫자가 새로 계산되도록, 1분마다와 앱으로 돌아올 때 다시 그린다.
+  // (나의 휴가 사용 일수는 그해 기록만 세므로 1월 1일이 되면 0일부터 다시 시작한다.)
+  const [, setClock] = useState(0);
+  useEffect(() => {
+    const refresh = () => setClock((n) => n + 1);
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
   const today = todayString();
   const thisYear = today.slice(0, 4);
   const teamLabel = teamName ? displayTeamName(teamName) : "";
